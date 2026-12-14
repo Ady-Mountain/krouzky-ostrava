@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kroužky Ostrava — Přehled volnočasových aktivit a táborů</title>
+  <meta name="description" content="Katalog dětských kroužků a příměstských táborů v Ostravě. Filtrování podle věku, dne v týdnu, městského obvodu a vyzvedávání ze družiny." />
+
+  <!-- Typografie: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet & MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="3c48ad41-65e5-4d72-b894-01a477782851"></script>
+</head>
+<body>
+
+  <!-- Horní lišta -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a href="#" class="brand" onclick="document.getElementById('resetFiltersBtn').click(); return false;">
+          <span class="brand-mark"></span>
+          <span class="brand-title">Kroužky <strong>Ostrava</strong></span>
+        </a>
+        <span class="topbar-divider"></span>
+        <span class="topbar-subtitle">Katalog kroužků a příměstských táborů</span>
+      </div>
+
+      <div class="topbar-right">
+        <button id="themeToggleBtn" class="btn-theme" type="button" title="Přepnout světlý / tmavý režim" aria-label="Přepnout režim">
+          <!-- Ikona se doplní automaticky přes app.js -->
+        </button>
+
+        <button id="favToggleBtn" class="btn-saved" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+          <span>Uložené</span>
+          <span id="favCount" class="saved-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kompaktní filtrační lišta -->
+  <section class="filter-bar">
+    <div class="container">
+      
+      <!-- Rychlé záložky oborů -->
+      <div class="category-tabs" id="categoryPills">
+        <button type="button" class="cat-tab active" data-category="">Všechny obory</button>
+        <button type="button" class="cat-tab" data-category="Sport">Sport</button>
+        <button type="button" class="cat-tab" data-category="Technika a IT">Technika a IT</button>
+        <button type="button" class="cat-tab" data-category="Umění a hudba">Umění a hudba</button>
+        <button type="button" class="cat-tab" data-category="Jazyky">Jazyky</button>
+        <button type="button" class="cat-tab" data-category="Příroda a věda">Příroda a věda</button>
+      </div>
+
+      <!-- Hlavní ovládací prvky filtrů -->
+      <div class="filters-grid">
+        <div class="field field-wide">
+          <label for="searchInput">Hledat</label>
+          <input type="text" id="searchInput" placeholder="Název kroužku, klub, adresa..." />
+        </div>
+
+        <div class="field">
+          <label for="ageInput">Věk dítěte</label>
+          <input type="number" id="ageInput" min="1" max="19" step="0.5" placeholder="Např. 7" />
+        </div>
+
+        <div class="field">
+          <label for="districtSelect">Obvod</label>
+          <select id="districtSelect">
+            <option value="">Celá Ostrava</option>
+            <option value="Poruba">Poruba</option>
+            <option value="Ostrava-Jih">Ostrava-Jih</option>
+            <option value="Centrum">Centrum</option>
+            <option value="Vítkovice">Vítkovice</option>
+            <option value="Mariánské Hory">Mariánské Hory</option>
+            <option value="Slezská Ostrava">Slezská Ostrava</option>
+            <option value="Jiné">Jiné</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="daySelect">Den</label>
+          <select id="daySelect">
+            <option value="">Jakýkoliv den</option>
+            <option value="Pondělí">Pondělí</option>
+            <option value="Úterý">Úterý</option>
+            <option value="Středa">Středa</option>
+            <option value="Čtvrtek">Čtvrtek</option>
+            <option value="Pátek">Pátek</option>
+            <option value="Sobota">Sobota</option>
+            <option value="Neděle">Neděle</option>
+            <option value="Po–Pá">Po–Pá (tábory)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="typeSelect">Typ</label>
+          <select id="typeSelect">
+            <option value="">Vše</option>
+            <option value="krouzek">Kroužek</option>
+            <option value="tabor">Příměstský tábor</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="priceSelect">Cena do</label>
+          <select id="priceSelect">
+            <option value="">Bez omezení</option>
+            <option value="0">Zdarma</option>
+            <option value="1500">1 500 Kč</option>
+            <option value="2500">2 500 Kč</option>
+            <option value="4000">4 000 Kč</option>
+          </select>
+        </div>
+
+        <!-- Skrytý select pro synchronizaci záložek oborů -->
+        <select id="categorySelect" style="display: none;">
+          <option value="">Všechny obory</option>
+          <option value="Sport">Sport</option>
+          <option value="Technika a IT">Technika a IT</option>
+          <option value="Umění a hudba">Umění a hudba</option>
+          <option value="Jazyky">Jazyky</option>
+          <option value="Příroda a věda">Příroda a věda</option>
+        </select>
+      </div>
+
+      <!-- Doplňkové přepínače -->
+      <div class="filter-options">
+        <label class="check-pill">
+          <input type="checkbox" id="pickupCheckbox" />
+          <span>Vyzvedávání ze družiny</span>
+        </label>
+
+        <label class="check-pill">
+          <input type="checkbox" id="availableCheckbox" />
+          <span>Pouze volná místa</span>
+        </label>
+
+        <label class="check-pill">
+          <input type="checkbox" id="favoritesOnlyCheckbox" />
+          <span>Jen uložené (srovnání)</span>
+        </label>
+
+        <button id="resetFiltersBtn" class="btn-clear" type="button">Vymazat filtry</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Hlavní pracovní plocha: Seznam vlevo, Mapa vpravo -->
+  <main class="container workspace">
+    
+    <section class="list-pane">
+      <div class="list-toolbar">
+        <span id="resultsCount">Načítám...</span>
+        <span class="list-note">Najetím na kartu zvýrazníte místo na mapě</span>
+      </div>
+
+      <div id="cardsContainer" class="cards-stack">
+        <!-- Generuje app.js -->
+      </div>
+    </section>
+
+    <aside class="map-pane">
+      <div class="map-frame">
+        <div class="map-bar">
+          <div class="legend-items">
+            <span class="legend-item"><i class="swatch swatch-club"></i> Kroužek</span>
+            <span class="legend-item"><i class="swatch swatch-camp"></i> Příměstský tábor</span>
+          </div>
+          <span class="map-city">Ostrava</span>
+        </div>
+        <div id="map"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Patička -->
+    <!-- Patička -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Kroužky Ostrava</strong> — Nezávislý přehled volnočasových aktivit</span>
+      <span>Stránku se pokouším aktualizovat každý týden · Pro závaznou přihlášku vždy přejděte na web organizátora.</span>
+    </div>
+  </footer>
+
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
