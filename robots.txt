@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ady-mountain.github.io/krouzky-ostrava/sitemap.xml
