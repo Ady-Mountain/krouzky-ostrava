@@ -5,6 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kroužky Ostrava — Přehled volnočasových aktivit a táborů</title>
   <meta name="description" content="Katalog dětských kroužků a příměstských táborů v Ostravě. Filtrování podle věku, dne v týdnu, městského obvodu a vyzvedávání ze družiny." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ady-mountain.github.io/krouzky-ostrava/" />
+
+  <!-- Náhled při sdílení na Facebooku, WhatsAppu a Messengeru -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:title" content="Kroužky Ostrava — Přehled dětských kroužků a příměstských táborů" />
+  <meta property="og:description" content="Srovnání více než 115 kroužků a táborů v Ostravě. Filtrujte podle věku dítěte, obvodu (Poruba, Jih, Centrum), dne v týdnu a vyzvedávání ze družiny." />
+  <meta property="og:url" content="https://ady-mountain.github.io/krouzky-ostrava/" />
+
+  <!-- Strukturovaná data pro vyhledávače (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Kroužky Ostrava",
+        "url": "https://ady-mountain.github.io/krouzky-ostrava/",
+        "description": "Nezávislý přehled dětských kroužků a příměstských táborů v Ostravě."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Jak vybrat kroužek pro dítě v Ostravě podle obvodu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "V katalogu Kroužky Ostrava můžete filtrovat volnočasové aktivity a příměstské tábory podle městských obvodů Poruba, Ostrava-Jih, Centrum, Vítkovice, Mariánské Hory a Slezská Ostrava, i podle přesného věku dítěte."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Existují v Ostravě kroužky s vyzvedáváním dětí ze školní družiny?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ano, řada ostravských organizátorů nabízí doprovod dětí přímo ze školní družiny na kroužek. V přehledu stačí zapnout filtr Vyzvedávání ze družiny."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Typografie: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,8 +62,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
   <link rel="stylesheet" href="style.css" />
 
- <script defer src="https://cloud.umami.is/script.js" data-website-id="3c48ad41-65e5-4d72-b894-01a477782851" data-domains="ady-mountain.github.io"></script>
-
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="3c48ad41-65e5-4d72-b894-01a477782851" data-domains="ady-mountain.github.io"></script>
 </head>
 <body>
 
@@ -186,15 +230,26 @@
 
   </main>
 
+  <!-- SEO obsahový blok pro vyhledávače a rodiče -->
+  <section class="container" style="padding-bottom: 36px; color: var(--ink-secondary); font-size: 0.9rem;">
+    <div class="card">
+      <h1 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--ink);">Dětské kroužky a příměstské tábory v Ostravě</h1>
+      <p style="margin-bottom: 10px;">
+        Nezávislý přehled více než 115 volnočasových aktivit pro děti a mládež v Ostravě. Pomocí filtrů a interaktivní mapy rychle najdete sportovní kroužky, programování a robotiku, výtvarné a hudební obory, jazykové kurzy i přírodovědné oddíly.
+      </p>
+      <p style="margin-bottom: 0;">
+        <strong>Pokryté městské obvody:</strong> Ostrava-Poruba, Ostrava-Jih (Hrabůvka, Výškovice, Zábřeh, Dubina), Moravská Ostrava a Přívoz (Centrum), Vítkovice, Mariánské Hory a Hulváky i Slezská Ostrava. U vybraných kroužků nechybí údaj o <strong>vyzvedávání dětí ze školní družiny</strong> a aktuální volné kapacitě.
+      </p>
+    </div>
+  </section>
+
   <!-- Patička -->
-    <!-- Patička -->
   <footer class="footer">
     <div class="container footer-inner">
       <span><strong>Kroužky Ostrava</strong> — Nezávislý přehled volnočasových aktivit</span>
       <span>Stránku se pokouším aktualizovat každý týden · Pro závaznou přihlášku vždy přejděte na web organizátora.</span>
     </div>
   </footer>
-
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
