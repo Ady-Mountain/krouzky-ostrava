@@ -18,7 +18,7 @@ const KROUZKY_DATA = [
     vyzvedavani_druzina: false,
     volna_mista: true,
     popis: "Stavba a programování robotů ze stavebnic LEGO Spike. Děti se naučí základy algoritmizace hravou formou.",
-    url: "https://www.svckorunka.cz"
+    url: "https://www.svc-korunka.cz"
   },
   {
     id: "ova-02",
